@@ -55,7 +55,7 @@ let t=null,n=0,frames=0,ms=0,low=Infinity,high=0;
 function reset(){t=null;n=frames=ms=high=0;low=Infinity;document.querySelector('output').textContent='回调 FPS · …';document.querySelector('#stats').textContent=''}
 function toggle(){if(scene.animationsPaused()){scene.unpauseAnimations();pause.textContent='暂停'}else{scene.pauseAnimations();pause.textContent='继续'}t=null;n=0}
 scene.onclick=pause.onclick=toggle;
-scene.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();toggle()}};
+document.onkeydown=e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('button,a,input'))return;if([' ','Enter'].includes(e.key)){e.preventDefault();if(e.repeat)return;toggle()}};
 document.querySelector('#reset').onclick=reset;
 document.onvisibilitychange=()=>{t=null;n=0};
 function monitor(now){

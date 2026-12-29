@@ -71,5 +71,5 @@ set('wing','d',`M363 245C374 206 425 215 465 243Q512 272 563 ${266-3*b}Q590 ${26
 let blink=time%3.7>3.55;set('eye','ry',blink?2:11);set('glint','opacity',blink?0:1);
 if(run)requestAnimationFrame(tick)
 }
-const svg=document.querySelector('svg');svg.onclick=()=>{run=!run;set('icon','d',run?'M907 39v16m12-16v16':'M907 37L922 47L907 57Z');if(run){last=performance.now();requestAnimationFrame(tick)}};svg.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();svg.onclick()}};tick(last)
+const svg=document.querySelector('svg');svg.onclick=()=>{run=!run;set('icon','d',run?'M907 39v16m12-16v16':'M907 37L922 47L907 57Z');if(run){last=performance.now();requestAnimationFrame(tick)}};document.onkeydown=e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('button,a,input'))return;if([' ','Enter'].includes(e.key)){e.preventDefault();if(e.repeat)return;svg.onclick()}};tick(last)
 </script></html>
