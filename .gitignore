@@ -1,0 +1,5 @@
+results/
+MotionLab-*.csv
+MotionLab-*.json
+__pycache__/
+.DS_Store
