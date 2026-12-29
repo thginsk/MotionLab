@@ -1,5 +1,7 @@
 # MotionLab
 
+[MIT License](LICENSE) · © 2026 thginsk
+
 从一只骑自行车的鹈鹕开始，探索移动速度、对比度和图案怎样影响你对帧率的判断。
 
 ![海滨骑行，20 FPS 循环预览](demo/pelican.gif)
