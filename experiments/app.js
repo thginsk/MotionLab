@@ -3,11 +3,13 @@ const id=Number(document.body.dataset.lab),rank=id<=2;
 const [title,total,description]=labs[id-1], $=s=>document.getElementById(s),app=$('app');
 document.title='MotionLab 0'+id+' · '+title;
 const rule=rank?'依次点选最卡、中间、最流畅的轨道，再确认提交。观察不限时，至少 4 秒。':'选择更流畅的轨道。每轮 5 秒内可以改选，结束自动提交。';
+const controls=rank?'↑ ↓ 移动焦点，空格选取或取消，Enter 提交，退格键撤销。':'↑ 选上方，↓ 选下方。';
+const tips='<small class="keyboard">'+controls+' 空格开始下一轮。</small>';
 let phase='intro',schedule,rows,trial,lanes,startTime,last,windowMs=0,frames=0,attempts,session;
 let pick,first,final,changes,elapsed,rate,updates,lastUI,validMs;
 const round2=x=>+x.toFixed(2);
 function intro(){
-  app.innerHTML='<div class="label">'+total+' 轮 · '+(rank?'15 / 30 / 60 FPS':'30 / 60 FPS')+'</div><h1>'+title+'</h1><p>'+description+'</p><div class="card"><h2>操作方法</h2><p>'+rule+'</p><p>先校准帧率，题间可以休息。全程隐藏正误，最后可复制报告或导出 CSV 和 JSON。</p><small>回调频率仅用于检查运行环境。刷新或离开页面会清空本次进度。</small></div><button class="primary" id="go">校准并开始 →</button>';
+  app.innerHTML='<div class="label">'+total+' 轮 · '+(rank?'15 / 30 / 60 FPS':'30 / 60 FPS')+'</div><h1>'+title+'</h1><p>'+description+'</p><div class="card"><h2>操作方法</h2><p>'+rule+'</p>'+tips+'<p>先校准帧率，题间可以休息。全程隐藏正误，最后可复制报告或导出 CSV 和 JSON。</p><small>回调频率仅用于检查运行环境。刷新或离开页面会清空本次进度。</small></div><button class="primary" id="go">校准并开始 →</button>';
   $('go').onclick=()=>{session=new Date().toISOString();rows=[];attempts=0;schedule=plan(id);calibrate()};
 }
 function calibrate(){
@@ -32,7 +34,7 @@ function ready(reason=''){
   const n=rows.length;
   app.innerHTML=`<div class="label">已记录 ${n} / ${total}</div><progress max="${total}" value="${n}"></progress><h1>${title}</h1>
   <div class="card"><h2>${reason?'本轮作废，请重试':n&&n%10===0?'休息一下':'准备好了吗？'}</h2>
-  <p>${reason||rule}</p><small>${n&&rows.at(-1).pick===''?'上一轮超时。':''} 下一轮由你启动。</small></div>
+  <p>${reason||rule}</p><small>${n&&rows.at(-1).pick===''?'上一轮超时。':''} 下一轮由你启动。</small>${tips}</div>
   <button class="primary" id="next">开始第 ${n+1} 轮 →</button>`;
   $('next').onclick=()=>{phase='countdown';startTime=performance.now();app.innerHTML='<h1>准备观察</h1><p>'+rule+'</p>'};
 }
@@ -51,11 +53,11 @@ function begin(t){
   app.innerHTML=`<div class="row"><b>${rows.length+1} / ${total} · ${rank?'从最卡到最流畅':'哪条是 60 FPS？'}</b><b id="timer"></b></div>
   <progress id="bar" max="${rank?4000:5000}" value="0"></progress>
   ${id===2?'<small>相对速度 '+(trial.factor*100).toFixed(1)+'%</small>':''}
-  <div id="tracks"></div><p id="hint"></p>
+  <div id="tracks"></div><p id="hint" aria-live="polite"></p>
   ${rank?'<div class="actions"><button id="reset">重选</button><button id="submit" class="primary" disabled>提交排序</button></div>':''}`;
   lanes=[...labels].map((letter,i)=>{
     const b=document.createElement('button');b.className='lane';
-    b.innerHTML=`<span class="row"><b>${letter}</b><small>点选</small></span><div class="track ${rank?'gridlines':''}"><div class="ball">${ball(i, id>=6?trial.factor:0)}</div></div>`;
+    b.innerHTML=`<span class="row"><b>${rank?letter:(i?'↓ B':'↑ A')}</b><small>点选</small></span><div class="track ${rank?'gridlines':''}"><div class="ball">${ball(i, id>=6?trial.factor:0)}</div></div>`;
     $('tracks').append(b);b.onclick=()=>select(letter);
     const dot=b.querySelector('.ball');
     dot.style.opacity=id===5?trial.factor/100:1;
@@ -86,6 +88,7 @@ function begin(t){
     $('reset').onclick=()=>{if(pick){pick='';changes++;final=null;showPick()}};
     $('submit').onclick=()=>{if(pick.length===3&&validMs>=4000)finish()};
   }
+  if(rank && keyboardMode)lanes[0].b.focus({preventScroll:true});
   showPick();paint(0);ui();
 }
 function select(letter){
@@ -109,8 +112,11 @@ function showPick(){
     l.b.setAttribute('aria-pressed',String(i>=0));
     l.b.querySelector('small').textContent=i<0?'点选':rank?['① 最卡','② 中间','③ 最顺'][i]:'已选择';
   });
-  $('hint').textContent=rank?'你的排序　'+(pick.split('').join(' → ')||'待选择'):'倒计时结束自动提交，可以改选。';
-  if(rank)$('submit').disabled=pick.length!==3||validMs<4000;
+  $('hint').textContent=rank?'你的排序　'+(pick.split('').join(' → ')||'待选择'):'↑ 上方　↓ 下方　·　5 秒内可改选。';
+  if(rank){
+    $('submit').disabled=pick.length!==3||validMs<4000;
+    $('hint').insertAdjacentHTML('beforeend','<small class="keyboard">↑ ↓ 移动 · 空格选取 · Enter 提交 · 退格撤销</small>');
+  }
 }
 function paint(ms){
   const index=Math.round(ms*.06),w=trial.width;
@@ -183,5 +189,44 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('resize',()=>{
   if(phase==='running'&&lanes[0].dot.parentElement.clientWidth!==trial.width)retry('轨道宽度改变。');
+});
+let keyboardMode=false;
+document.addEventListener('pointerdown',()=>keyboardMode=false);
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||
+    e.target.isContentEditable||e.target.closest('a,input,textarea,select'))return;
+  const space=e.code==='Space'||e.key===' ';
+  const arrow=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
+  if(phase==='done')return;
+  if(e.repeat && (arrow||space||e.key==='Enter'||e.key==='Backspace')){
+    e.preventDefault();return;
+  }
+  if(space||e.key==='Enter'||arrow)keyboardMode=true;
+  if(['intro','ready','slow'].includes(phase)&&(space||e.key==='Enter')){
+    e.preventDefault();
+    $({intro:'go',ready:'next',slow:'again'}[phase]).click();return;
+  }
+  if(phase!=='running'){
+    if(phase==='countdown'&&(arrow||space))e.preventDefault();
+    return;
+  }
+  const focus=lanes.findIndex(l=>l.b===document.activeElement);
+  if(arrow){
+    e.preventDefault();
+    if(!rank){select(arrow<0?'A':'B');return}
+    const i=focus<0?(arrow>0?0:2):(focus+arrow+3)%3;
+    lanes[i].b.focus({preventScroll:true});
+  }else if(rank){
+    if(e.target.closest('#reset,#submit')&&(space||e.key==='Enter'))return;
+    if(space){
+      e.preventDefault();
+      const lane=lanes[Math.max(0,focus)];
+      lane.b.focus({preventScroll:true});select(lane.letter);
+    }else if(e.key==='Enter'){
+      e.preventDefault();if(!$('submit').disabled)$('submit').click();
+    }else if(e.key==='Backspace'){
+      e.preventDefault();if(pick)select(pick.at(-1));
+    }
+  }
 });
 intro();requestAnimationFrame(tick);

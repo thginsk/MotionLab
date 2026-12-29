@@ -123,3 +123,10 @@ main:has(#list){max-width:clamp(960px,84vw,1560px)}
   body[data-lab] main:not(:has(#tracks,#copy)){padding-top:12vh}
   body[data-lab] main:not(:has(#copy)) .card{padding:28px}
 }
+
+.keyboard{display:none}
+@media (any-pointer:fine) and (min-height:680px){
+  .keyboard{display:block;color:#9bdfd3;margin:5px 0}
+  #hint .keyboard{display:inline;margin-left:14px}
+}
+.lane:focus-visible{outline:2px solid #87dafa;outline-offset:2px}
