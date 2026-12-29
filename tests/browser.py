@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     failures=[]
     p.on('pageerror',lambda error:failures.append(str(error)))
     p.goto((root/'index.html').as_uri())
-    assert p.locator('#list a').count()==6
+    assert p.locator('#list a').count()==7
     for f in ['pelican','ride','compare']:
         p.goto((root/'demo'/f'{f}.html').as_uri())
         p.wait_for_timeout(400)
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     window.requestAnimationFrame=f=>{raf=f;return 1};
     window.advance=(n,step=1000/60)=>{while(n--)raf(now+=step)};
     """)
-    for i in range(1,7):
+    for i in range(1,8):
         p.goto((root/'experiments'/f'0{i}.html').as_uri())
         p.evaluate("advance(1);$('go').click();advance(64,1000/30);")
         assert p.evaluate("phase")== 'slow'
@@ -38,6 +38,14 @@ with sync_playwright() as pw:
           for(let j=0;j<total;j++){
             $('next').click();advance(64);
             const a=trial.answer;
+            if(id===7){
+              const left=trial.toLeft, bounce=trial.factor<2;
+              if(bounce!==(trial.turn!==null))throw Error('turn');
+              for(const lane of lanes){
+                if(bounce && (lane.x<56.99||lane.x>87.01))throw Error('bounce time');
+                if(!bounce && (lane.x<4||lane.x+186>trial.width))throw Error('bounds');
+              }
+            }
             if(rank){
               advance(255);
               for(const ch of a) lanes[letters.indexOf(ch)].b.click();
@@ -59,6 +67,10 @@ with sync_playwright() as pw:
             raw=download.value.path().read_text(encoding='utf-8-sig')
             if ext=='json':
                 rows=json.loads(raw)['rows']
+                if i==7:
+                    assert len({r['condition'] for r in rows})==4
+                    assert sum(r['turnAms'] is not None for r in rows)==20
+                    assert '边缘 × 运动方式' in p.locator('body').inner_text()
                 if i>2:assert rows[0]['timeout'] and rows[1]['changes']==1
                 assert all(r['correct'] for r in rows[1:])
             else:
