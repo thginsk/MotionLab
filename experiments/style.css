@@ -20,3 +20,106 @@ progress{width:100%;accent-color:#bcea74;height:7px}
 .chart{width:100%;max-height:320px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:8px 5px;text-align:center;border-bottom:1px solid #284052}th{color:#aec4d6}.scroll{overflow:auto}.bad{color:#ffac92}.ok{color:#bcea74}
 textarea{width:100%;height:180px;background:#07131d;color:#deedff}summary{cursor:pointer}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr 38%}.card{padding:14px}.grid h2{margin:3px 0}.hero h1{font-size:24px}}
+
+/* Directory and desktop reading widths. Keep trial geometry independent. */
+main:has(#list){max-width:clamp(960px,84vw,1560px)}
+.grid .card{display:flex;flex-direction:column;transition:border-color .15s,background .15s}
+.grid .card p{flex:1}
+.grid .card:hover,.hero:hover{background:#173042;border-color:#66bfae}
+:focus-visible{outline:3px solid #bcea74;outline-offset:3px}
+.hero img{max-height:clamp(156px,26vh,360px);object-fit:contain}
+@media(min-width:980px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .hero{padding:20px 3.5%;margin-bottom:22px}
+  .hero p{font-size:16px;max-width:32em}
+  .hero h1{font-size:clamp(36px,3.2vw,56px)}
+  .grid p{font-size:15px}
+  .grid h2{font-size:21px}
+  .grid .card{padding:20px}
+  main:has(#list) nav a,main:has(#list) .label,main:has(#list) small{font-size:14px}
+  main:has(#copy){max-width:960px}
+  .scroll table{font-size:15px}
+  .chart{max-height:390px}
+}
+@media(min-width:1240px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1600px) and (min-height:900px){
+  body{font-size:18px}
+  .grid .card{padding:24px}
+  .grid p,.hero p{font-size:17px}
+  h2,.grid h2{font-size:24px}
+  main{padding-top:4vh}
+  .note,small,nav a,.label,#fps,.actions button{font-size:15px}
+  body[data-lab] main:has(#tracks){padding-top:12vh}
+  body[data-lab] main:has(#tracks) .track{height:clamp(104px,10vh,170px)}
+}
+@media(max-width:374px){
+  main{padding-inline:10px}
+  nav a,.label{font-size:11px;letter-spacing:.5px}
+  .hero{padding:12px;gap:6px}
+  .hero h1{font-size:21px}
+  .actions button{padding-inline:8px}
+  td,th{font-size:12px;padding-inline:3px}
+}
+/* Leave room for all choices and the speed controls on short screens. */
+@media(max-height:800px){
+  main:has(#slider){padding-top:8px}
+  main:has(#slider) :is(nav,h1,p,.card,.actions){margin-block:6px}
+  main:has(#slider) .card{padding:7px 12px}
+  main:has(#slider) .track{height:clamp(40px,8vh,64px)}
+}
+@media(max-height:680px){
+  main{padding-block:8px}
+  nav{margin-bottom:6px}
+  .lane{padding:6px 10px}
+  .track{margin-top:2px;height:clamp(40px,8vh,54px)}
+  .actions,#hint{margin-block:6px}
+  .actions button{padding-block:8px}
+  main:has(#slider) h1{font-size:22px}
+  main:has(#slider) .card{padding:5px 10px}
+}
+@media(max-height:510px){
+  body{font-size:14px;line-height:1.35}
+  main{padding:4px 10px 8px}
+  nav,main:has(#slider) nav{margin:0 0 3px}
+  #fps{padding:3px 7px}
+  h1,main:has(#slider) h1{font-size:20px;margin:3px 0}
+  .card,h2,p,.actions,#hint,main:has(#slider) :is(.card,p,.actions){margin-block:3px}
+  .card{padding:6px 10px}
+  h2{font-size:16px}
+  .lane,#tracks .card{display:grid;grid-template-columns:95px 1fr;align-items:center;gap:10px;padding:2px 8px;margin-block:3px;border-radius:9px}
+  .track,main:has(#slider) .track{height:clamp(38px,12vh,54px);margin:0}
+  .actions button,button.primary{padding-block:6px}
+  #bar{display:block;height:4px;margin:2px 0}
+  main:has(#slider)>p{display:none}
+  main:has(#slider)>.card{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:15px}
+  main:has(#slider) .actions{grid-column:2;grid-row:1/3}
+}
+@media(max-height:510px){
+  #tracks .card .row{display:block}
+  #tracks .card small{display:block;font-size:11px}
+}
+@media(min-width:1240px) and (max-height:820px){
+  main:has(#list){padding-top:10px}
+  main:has(#list) nav{margin-bottom:8px}
+  .hero{margin:8px 0 12px;padding-block:12px}
+  .hero img{max-height:22vh}
+  .grid .card{padding:12px 16px}
+  .grid h2{font-size:19px;margin:4px 0}
+  .grid p{font-size:14px}
+  .grid{gap:12px}
+}
+/* Scale reading surfaces only. Never zoom moving stimuli. */
+@media(min-width:2200px) and (min-height:1200px){
+  main:has(#list),main:has(#copy){zoom:1.25}
+  .hero img{max-height:286px}
+}
+@media(min-width:3000px) and (min-height:1700px){
+  main:has(#list),main:has(#copy){zoom:1.75}
+  body[data-lab] main:not(:has(#copy)){max-width:1080px;font-size:23px}
+  body[data-lab] :is(.label,small,nav a,#fps,.actions button){font-size:20px}
+  body[data-lab] main:has(#tracks){padding-top:19vh}
+  body[data-lab] main:not(:has(#tracks,#copy)){padding-top:12vh}
+  body[data-lab] main:not(:has(#copy)) .card{padding:28px}
+}
