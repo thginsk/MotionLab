@@ -18,6 +18,7 @@
 | [04 固定速度](https://thginsk.github.io/MotionLab/experiments/04.html) | 40 | 估计心理测量函数和 75% 正确率交点 |
 | [05 对比度](https://thginsk.github.io/MotionLab/experiments/05.html) | 40 | 固定 30 CSS px/s，改变不透明度 |
 | [06 高光与纹路](https://thginsk.github.io/MotionLab/experiments/06.html) | 40 | 控制高光和白色接缝，比较主效应与交互作用 |
+| [07 边缘与反弹](https://thginsk.github.io/MotionLab/experiments/07.html) | 40 | 比较边缘清晰度与碰壁反弹对判断的影响 |
 
 结果页支持复制中文报告、下载 UTF-8 CSV 和 JSON。数据仅在页面内存中处理，不发送到服务器。退出或刷新前请导出。请勿提交个人答题记录。
 
