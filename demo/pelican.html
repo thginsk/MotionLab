@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鹈鹕的海滨骑行</title>
+<style>body{margin:0;background:#183747;display:grid;place-items:center;height:100dvh}svg{width:min(100vw,150dvh);height:auto;cursor:pointer;touch-action:manipulation;outline-offset:-4px}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" tabindex="0" role="button" aria-label="鹈鹕的海滨骑行，点击暂停或继续" stroke="#19364a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80d4df"/><stop offset="1" stop-color="#ffe6ba"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#60bdc7"/><stop offset="1" stop-color="#26999f"/></linearGradient>
+<g id="cloud" fill="#fff9df"><path d="M0 0q8-23 34-19c10-53 89-56 99-7q34-9 47 26Z"/></g>
+<g id="boat"><path fill="#fff7dd" d="M0 0h-42L0-69ZM6 0v-53L36 0Z"/><path fill="#30576a" d="M-49 6h93l-14 12h-65Z"/></g>
+<pattern id="road" width="240" height="110" patternUnits="userSpaceOnUse"><path d="M24 51h115" stroke="#fff5ce" stroke-width="8"/><path d="M12 10h28m140 11h15m12 61h23" stroke="#d49468" stroke-width="4"/></pattern>
+<g id="wheel"><circle r="105" stroke-width="14"/><circle r="98" stroke="#fff3cf" stroke-width="5"/><g id="spokes" stroke-width="2" stroke="#426273"/><path d="M-20-105Q0-108 20-105" stroke="#799299" stroke-width="4"/><circle r="10" fill="#ffe3ad"/></g>
+<g id="foot"><path d="M-17 5h36" stroke-width="9"/><path fill="#ffad36" d="M-13-16Q2-14 21-10L30 0H-14Q-24-3-13-16Z"/></g>
+</defs>
+<g stroke="none"><path fill="url(#sky)" d="M0 0h960v400H0Z"/><circle cx="773" cy="164" r="78" fill="#fff3b8"/>
+<g id="clouds" opacity=".84"><use href="#cloud" x="92" y="134"/><use href="#cloud" transform="translate(720 246)scale(.74)"/><use href="#cloud" x="1052" y="134"/><use href="#cloud" transform="translate(1680 246)scale(.74)"/></g>
+<path fill="#83b9b3" d="M0 309Q107 262 178 316T421 349Q625 308 699 330T869 301Q914 270 960 278V400H0Z"/>
+<path fill="url(#sea)" d="M0 350H960V540H0Z"/><g id="boats"><use href="#boat" x="120" y="382"/><use href="#boat" x="1080" y="382"/><use href="#boat" transform="translate(816 365)scale(.6)"/><use href="#boat" transform="translate(1776 365)scale(.6)"/></g>
+<g id="ripples" stroke="#ccf4e1" opacity=".75" stroke-width="3"/>
+<path fill="#f3bd84" d="M0 508H960V640H0Z"/><path fill="#ffdfab" d="M0 500H960V520H0Z"/><path fill="url(#road)" d="M0 520H960V640H0Z"/>
+<ellipse cx="470" cy="573" rx="286" ry="13" fill="#bb765b" opacity=".55"/></g>
+<path d="M191 215q13-6 23 7q5-14 19-14m-68-14q8-4 14 4q5-9 13-8" stroke="#457384" stroke-width="4"/>
+<g id="bike">
+<use href="#wheel" id="rear"/><use href="#wheel" id="front"/>
+<path id="farleg" stroke-width="17"/><path id="farcolor" stroke="#ee8732" stroke-width="9"/><use href="#foot" id="farfoot"/>
+<path d="M326 450L460 448a22 22 0 0 1 0 44L326 470a10 10 0 0 1 0-20Z" fill="#345265"/>
+<path id="frame" d="M326 460L420 356L552 352L460 470L326 460M460 470L408 318M618 460L537 302L571 279" stroke-width="17"/>
+<path d="M326 460L420 356L552 352L460 470L326 460M460 470L408 318M618 460L537 302L571 279" stroke="#ff6449" stroke-width="8"/>
+<path d="M369 311Q377 303 439 310Q453 318 431 323L384 329Q364 327 369 311" fill="#824334"/>
+<path d="M550 289L578 275" stroke-width="13"/><circle cx="548" cy="270" r="10" fill="#ffbf35"/>
+<circle cx="460" cy="470" r="23" fill="#edf4dc"/><path id="arm" stroke-width="10"/><circle cx="460" cy="470" r="7" fill="#ffb12d"/>
+<path id="leg" stroke-width="19"/><path id="color" stroke="#ffaf32" stroke-width="10"/><use href="#foot" id="foot1"/>
+<g id="bird" fill="#fffcf0">
+<path fill="#27455a" d="M341 255L234 222L259 250L237 249Q276 291 351 295Z"/>
+<path d="M484 160C429 175 471 211 402 205Q348 197 287 245C321 329 480 342 513 266Q528 225 509 172Z"/>
+<path fill="#c4e2e4" stroke="none" d="M300 251Q397 317 507 251C495 318 347 332 300 251"/>
+<path id="scarf" fill="#f24b3c"/>
+<path fill="#ff5844" d="M440 190Q484 202 511 180L520 202Q478 227 434 208Z"/>
+<g id="head">
+<path d="M464 184Q431 167 450 125L430 121L452 112L439 98Q460 95 471 103C508 65 577 102 553 156Q534 192 511 190" />
+<path fill="#ff9440" d="M507 144L711 160C687 182 650 218 588 218Q531 219 507 144Z"/>
+<path fill="#ffc937" d="M508 145Q533 115 572 129L703 149Q723 152 710 173L699 162Z"/>
+<path d="M550 138l12 1" stroke-width="4"/>
+<ellipse id="eye" cx="504" cy="126" rx="8" ry="11" fill="#19364a" stroke="none"/><circle id="glint" cx="506" cy="122" r="3" stroke="none"/>
+<ellipse cx="482" cy="151" rx="12" ry="7" fill="#ffb49a" stroke="none"/>
+<path fill="#ee4938" d="M448 106C451 44 538 43 548 98Z"/><path d="M494 63Q518 69 521 98" stroke="#ffad67" stroke-width="6"/><path fill="#ff6746" d="M510 101Q555 77 586 93Q572 107 510 101Z"/>
+</g>
+<path id="wing" fill="#f9fbed"/>
+<path d="M380 253q25 24 71 17m-44-24q16 11 35 9" stroke="#8fb9c4" stroke-width="4"/>
+</g></g>
+<g stroke="white" stroke-width="6"><circle cx="913" cy="47" r="25" fill="#19364a" opacity=".45" stroke="none"/><path id="icon" d="M907 39v16m12-16v16"/></g>
+</svg>
+<script>
+const $=id=>document.getElementById(id),set=(id,k,v)=>$(id).setAttribute(k,v),tr=(id,v)=>set(id,'transform',v),pi=Math.PI;
+for(let i=0;i<10;i++)$('spokes').innerHTML+='<path d="M0 -95V95" transform="rotate('+18*i+')"/>';
+for(let i=0;i<28;i++)for(let x of [0,960])$('ripples').innerHTML+='<path d="M'+(x+i*197%960)+' '+(359+i*43%135)+'h'+(16+i*17%58)+'"/>';
+let time=0,last=performance.now(),run=true;
+function tick(now){
+if(run)time+=Math.min(50,now-last)/1000;last=now;
+let a=time*4.4,b=Math.sin(a*2),s=a*192,u=Math.sin(a),v=Math.cos(a);
+for(let [id,x] of [['rear',326],['front',618]])tr(id,'translate('+x+' 460) rotate('+s/112*180/pi+')');
+for(let [id,k] of [['boats',.08],['clouds',.035],['ripples',.26]])tr(id,'translate('+(-s*k%960)+' 0)');
+set('road','patternTransform','translate('+(-s%240)+' 0)');
+for(let f of [1,-1]){
+let x=460+41*v*f,y=470+41*u*f,h=426+f*8,j=286+3*b,dx=x-11-h,dy=y-10-j,d=Math.hypot(dx,dy),l=Math.sqrt(Math.max(0,116**2-d*d/4)),p='M'+h+' '+j+'L'+(h+dx/2+l*dy/d)+' '+(j+dy/2-l*dx/d)+'L'+(x-11)+' '+(y-10);
+for(let id of f>0?['leg','color']:['farleg','farcolor'])set(id,'d',p);
+tr(f>0?'foot1':'farfoot','translate('+x+' '+y+')');
+if(f>0)set('arm','d','M460 470L'+x+' '+y)
+}
+tr('bird','translate(0 '+3*b+')');tr('head','rotate('+2*u+' 494 183)');
+set('scarf','d',`M450 194 C377 ${148+12*u} 356 ${214-19*v} 265 ${168+16*u} l16 22 -26 9 C354 ${247+13*u} 386 ${165-10*v} 446 211Z`);
+set('wing','d',`M363 245C374 206 425 215 465 243Q512 272 563 ${266-3*b}Q590 ${268-3*b} 576 ${286-3*b}Q568 ${299-3*b} 554 ${289-3*b}Q543 301 531 291C458 304 367 298 363 245Z`);
+let blink=time%3.7>3.55;set('eye','ry',blink?2:11);set('glint','opacity',blink?0:1);
+if(run)requestAnimationFrame(tick)
+}
+const svg=document.querySelector('svg');svg.onclick=()=>{run=!run;set('icon','d',run?'M907 39v16m12-16v16':'M907 37L922 47L907 57Z');if(run){last=performance.now();requestAnimationFrame(tick)}};svg.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();svg.onclick()}};tick(last)
+</script></html>

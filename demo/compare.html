@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>帧率对比 · MotionLab</title><link rel="stylesheet" href="../experiments/style.css">
+<main><nav><a href="../index.html">‹ MOTION LAB</a><span id="fps">回调检测中</span></nav>
+<h1>同速，不同帧率</h1><p>点按页面后观察回调频率。滑动调速，看看哪两档最容易混淆。</p>
+<div id="tracks"></div>
+<div class="card"><div class="row"><b>移动速度</b><output id="speed">1×</output></div>
+<input aria-label="移动速度" type="range" id="slider" style="width:100%;accent-color:#bcea74" min=".25" max="4" step=".05" value="1">
+<div class="actions"><button id="pause">暂停</button><button id="reset">复位</button></div></div>
+<a href="../experiments/01.html">开始三档盲测 →</a></main>
+<script>
+const $=s=>document.getElementById(s);
+const tracks=[15,30,60].map(hz=>{
+ const panel=document.createElement('section');
+ panel.className='card';
+ panel.innerHTML='<div class="row"><b>'+hz+' FPS</b><small></small></div><div class="track gridlines"><div class="ball" style="background:radial-gradient(circle at 30% 25%,#f6ffad,#cef45b 55%,#8db62c);border-radius:50%"></div></div>';
+ $('tracks').append(panel);
+ return {hz,panel,dot:panel.querySelector('.ball'),prev:-1,n:0};
+});
+let t=0,d=0,speed=1,last=null,ms=0,n=0,playing=true;
+$('slider').oninput=e=>{speed=+e.target.value;$('speed').textContent=speed+'×'};
+$('reset').onclick=()=>{t=d=ms=n=0;tracks.forEach(l=>{l.prev=-1;l.n=0;l.dot.style.transform='none';l.panel.querySelector('small').textContent=''})};
+$('pause').onclick=()=>{playing=!playing;$('pause').textContent=playing?'暂停':'继续';last=null};
+function draw(now){
+ requestAnimationFrame(draw);
+ if(!playing||document.hidden)return;
+ if(last===null)last=now;
+ const dt=(now-last)/1000;last=now;
+ if(dt>.25||dt<=0)return;
+ t+=dt;d+=dt*speed;ms+=dt;n++;
+ for(const l of tracks){
+  const step=Math.floor(Math.round(t*60)/(60/l.hz));
+  if(step===l.prev)continue;
+  l.prev=step;l.n++;
+  const phase=(d+(step/l.hz-t)*speed+2)%2;
+  l.dot.style.transform='translateX('+((1-Math.abs(phase-1))*(l.dot.parentElement.clientWidth-34))+'px)';
+ }
+ if(ms>=1){
+  $('fps').textContent='回调 '+Math.round(n/ms)+' FPS';
+  tracks.forEach(l=>{l.panel.querySelector('small').textContent='实测更新 '+(l.n/ms).toFixed(1);l.n=0});
+  n=ms=0;
+ }
+}
+requestAnimationFrame(draw);
+</script></html>
