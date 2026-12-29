@@ -50,13 +50,21 @@ function report(id,rows){
     lines.push('转折 '+turns.length+' 次，正确的最低速度 '+(all.k?Math.min(...rows.filter(r=>r.correct).map(r=>r.speedPxSec))+' px/s':'—'),
       turns.length>=4?'末四次转折几何均值 '+Math.exp(mean(turns.slice(-4).map(Math.log))).toFixed(1)+' px/s（探索值）':'转折不足 4 次，暂不估计');
   }else{
-    const keys=id===6?patterns:[...new Set(rows.map(r=>r.condition))].sort((a,b)=>a-b);
+    const keys=id===7?edgeGroups:id===6?patterns:[...new Set(rows.map(r=>r.condition))].sort((a,b)=>a-b);
     const groups=keys.map(factor=>({factor,...stats(rows.filter(r=>r.condition===factor))}));
     const labels=keys.map(v=>id===5?v+'%':v),p=groups.map(g=>g.p);
     const summary=groups.map((g,i)=>[labels[i],g.k+'/'+g.n,pct(g.p),sec(g.first),sec(g.final)]);
-    details=table([id===4?'px/s':id===5?'不透明度':'球面','对/有效','正确率','首次','末次'],summary);
+    details=table([id===4?'px/s':id===5?'不透明度':'条件','对/有效','正确率','首次','末次'],summary);
     lines.push(...summary.map(a=>a.join(' · ')));
-    if(id===6){
+    if(id===7){
+      const ef=effects(p);
+      if(ef)lines.push(...['清晰边缘效应','反弹效应','交互效应'].map((v,i)=>v+' '+points(ef[i])),
+        '反弹时清晰边缘的差值 '+points(p[0]-p[1]),'直行时清晰边缘的差值 '+points(p[2]-p[3]));
+      const turns=rows.filter(r=>r.turnBms!=null&&r.pick);
+      lines.push('反弹组中，末次选择早于第一次反弹 '+turns.filter(r=>r.finalMs<r.turnAms).length+' / '+turns.length+' 轮');
+      graphic='<h2>边缘 × 运动方式</h2>'+chart(['柔边','清晰'],[{data:[p[1],p[0]]},{data:[p[3],p[2]]}])+
+        '<small>薄荷绿为反弹，橙色为直行。正值表示清晰或反弹时正确率更高。反弹也改变了运动范围和靠近边界的时间，每组仅 10 轮，不能据此确定你注视的位置。</small>';
+    }else if(id===6){
       const ef=effects(p);
       if(ef)lines.push(...['高光主效应','接缝主效应','交互效应'].map((v,i)=>v+' '+points(ef[i])),
        '有接缝时加入高光 '+points(p[0]-p[1]),'无接缝时加入高光 '+points(p[2]-p[3]));

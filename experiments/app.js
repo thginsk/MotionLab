@@ -15,6 +15,10 @@ function calibrate(){
   app.innerHTML='<h1>正在校准</h1><p>请保持页面可见约 2 秒。</p>';
 }
 function ball(i,pattern){
+  if(id===7){
+    const stops=pattern%2?'#cef45b 13px,rgba(206,244,91,0) 18px':'#cef45b 15.25px,rgba(206,244,91,0) 15.75px';
+    return '<div style="height:100%;background:radial-gradient(circle,'+stops+')"></div>';
+  }
   const seams=pattern<2,shine=pattern%2===0;
   return `<svg viewBox="0 0 44 44"><defs>
   <radialGradient id="g${i}" cx="30%" cy="22%" r="83%"><stop stop-color="#f6ffad"/><stop offset=".52" stop-color="#cef45b"/><stop offset="1" stop-color="#8db62c"/></radialGradient>
@@ -51,7 +55,7 @@ function begin(t){
   ${rank?'<div class="actions"><button id="reset">重选</button><button id="submit" class="primary" disabled>提交排序</button></div>':''}`;
   lanes=[...labels].map((letter,i)=>{
     const b=document.createElement('button');b.className='lane';
-    b.innerHTML=`<span class="row"><b>${letter}</b><small>点选</small></span><div class="track ${rank?'gridlines':''}"><div class="ball">${ball(i, id===6?trial.factor:0)}</div></div>`;
+    b.innerHTML=`<span class="row"><b>${letter}</b><small>点选</small></span><div class="track ${rank?'gridlines':''}"><div class="ball">${ball(i, id>=6?trial.factor:0)}</div></div>`;
     $('tracks').append(b);b.onclick=()=>select(letter);
     const dot=b.querySelector('.ball');
     dot.style.opacity=id===5?trial.factor/100:1;
@@ -63,7 +67,16 @@ function begin(t){
   trial.width=w;
   trial.speed=rank?(w-34)*1.18*trial.factor:id===3?staircase(rows).speed:id===4?trial.factor:30;
   const subpixel=Math.random(),left=Math.random()<.5?0:1;
+  if(id===7){
+    trial.turn=trial.factor<2?2+Math.random()*.8:null;
+    trial.toLeft=Math.random()<.5;
+  }
   lanes.forEach((l,i)=>{
+    if(id===7){
+      // Keep the two paths independent of the answer and avoid perfectly aligned edges.
+      l.x=trial.turn===null?4+Math.random()*(w-194):30*trial.turn+(i?3:-3);
+      return;
+    }
     l.x=id>=5?4+subpixel+Math.floor(((left===i?0:.52)+Math.random()*.48)*Math.max(0,w-195)):Math.random()*(rank?2:1);
     if(id===3||id===4){
       l.copy=l.dot.cloneNode(true);l.copy.innerHTML=ball(i+3,0);l.dot.after(l.copy);
@@ -107,6 +120,10 @@ function paint(ms){
     l.step=step;l.count++;
     const dist=trial.speed*step/l.hz;
     let x=l.x+dist;
+    if(id===7){
+      const fromWall=trial.turn===null?l.x+dist:Math.abs(l.x-dist)-2.5;
+      x=trial.toLeft=== (trial.turn!==null)?fromWall:w-36-fromWall;
+    }
     if(rank)x=(1-Math.abs((l.x+dist/(w-34))%2-1))*(w-34);
     if(l.copy){
       x=(l.x*w+dist)%w-18;
@@ -125,7 +142,8 @@ function finish(){
   const ms=rank?elapsed:5000;
   const actual=lanes.map(l=>round2((l.count-1)*1000/ms));
   if(updates*1000/elapsed<54||lanes.some((l,i)=>actual[i]<l.hz*.9))return retry('帧率不足。点按页面后重试，必要时使用全屏。');
-  rows.push({version:1,session,lab:id,round:rows.length+1,condition:id===6?patterns[trial.factor]:trial.factor??round2(trial.speed),
+  rows.push({version:1,session,lab:id,round:rows.length+1,condition:id===7?edgeGroups[trial.factor]:id===6?patterns[trial.factor]:trial.factor??round2(trial.speed),
+    ...(id===7?{initialDirection:trial.toLeft?'left':'right',turnAms:trial.turn===null?null:round2(lanes[0].x/30*1000),turnBms:trial.turn===null?null:round2(lanes[1].x/30*1000)}:{}),
     speedPxSec:round2(trial.speed),widthPx:trial.width,answer:trial.answer,pick,...score(pick,trial.answer),
     timeout:!pick,firstMs:first,finalMs:final,changes,elapsedMs:round2(elapsed),callbackFPS:round2(updates*1000/elapsed),
     laneFPS:actual.join('/'),retries:attempts});
